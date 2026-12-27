@@ -1,0 +1,84 @@
+{
+  "rules": {
+    "public": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      "services": {
+        "$id": {
+          ".validate": "newData.child('name').isString() && newData.child('price').isNumber() && newData.child('available').isBoolean()"
+        }
+      },
+      "prices": {
+        "$id": {
+          ".validate": "newData.isNumber() && newData.val() >= 100 && newData.val() <= 10000000"
+        }
+      },
+      "projects": {
+        "$id": {
+          ".validate": "newData.hasChildren(['name','url'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length <= 1000"
+          },
+          "features": {
+            ".validate": "newData.isString() && newData.val().length <= 1000"
+          },
+          "tech": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "url": {
+            ".validate": "newData.isString() && newData.val().length <= 500 && newData.val().beginsWith('https://')"
+          },
+          "image": {
+            ".validate": "newData.isString() && newData.val().length <= 700000 && (newData.val() === '' || newData.val().beginsWith('data:image/') || newData.val().beginsWith('https://'))"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "drafts": {
+      "projects": {
+        "$id": {
+          ".validate": "newData.hasChildren(['name','url'])",
+          "name": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "text": {
+            ".validate": "newData.isString() && newData.val().length <= 1000"
+          },
+          "features": {
+            ".validate": "newData.isString() && newData.val().length <= 1000"
+          },
+          "tech": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "url": {
+            ".validate": "newData.isString() && newData.val().length <= 500 && newData.val().beginsWith('https://')"
+          },
+          "image": {
+            ".validate": "newData.isString() && newData.val().length <= 700000 && (newData.val() === '' || newData.val().beginsWith('data:image/') || newData.val().beginsWith('https://'))"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      },
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() === true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() === true"
+    },
+    "payments": {
+      ".indexOn": [
+        "createdAt"
+      ]
+    },
+    "enquiries": {
+      ".indexOn": [
+        "createdAt"
+      ]
+    }
+  }
+}
